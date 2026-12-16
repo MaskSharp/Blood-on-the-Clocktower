@@ -1,0 +1,409 @@
+[
+  {
+    "id": "_meta",
+    "name": "Стабильность",
+    "author": "Максим",
+    "firstNight": [
+      "dusk",
+      "minioninfo",
+      "demoninfo",
+      "dimon",
+      "voenkomat",
+      "eshnik",
+      "temshik",
+      "narkolog",
+      "haker",
+      "vata",
+      "dawn"
+    ],
+    "otherNight": [
+      "dusk",
+      "dimon",
+      "voenkomat",
+      "eshnik",
+      "temshik",
+      "pravozashitnik",
+      "povestka",
+      "partiyavlasti",
+      "rkn",
+      "vechnyypravitel",
+      "liberaha",
+      "ludik",
+      "narkolog",
+      "fbk",
+      "nablyudatel",
+      "voenkor",
+      "haker",
+      "vata",
+      "taksist",
+      "ovalnyy",
+      "dawn"
+    ],
+    "bootlegger": [
+      "Обнуление и вербовка Партии власти даются одни на игру, рокировка Димона их не обновляет.",
+      "РКН ходит раньше информационных ролей. Отравлены соседи того, кто реально умер. Если вместо цели умер Правозащитник, отравлены его соседи. Если никто не умер (например, Либераха уехал), никто не отравлен.",
+      "Военкомат может выбрать любого изгоя из сценария, даже если такой уже есть в игре.",
+      "Пожертвования в ФБК принимаются всегда, даже если ФБК в игре нет, иначе блеф не работает.",
+      "Если у горожанина, которого выбрал Темщик, дневная способность, ночью Темщик ничего не получает. Если Темщик использовал чужую разовую способность, у владельца она тоже считается потраченной.",
+      "Иноагент может регистрироваться злым и сбивать проверки других ролей: сводку Военкора, подсчёт Наблюдателя, пары ФБК, ставки Лудика.",
+      "Если ночью никто не умер, это либо Либераха уехал, либо Партия власти завербовала."
+    ]
+  },
+  {
+    "id": "narkolog",
+    "name": "Нарколог",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/narkolog.png",
+    "ability": "Каждую ночь выбери игрока: узнаёшь, пьян или отравлен ли он.",
+    "firstNight": 50,
+    "firstNightReminder": "Он показывает на игрока. Кивните, если тот пьян или отравлен, покачайте головой, если нет.",
+    "otherNight": 50,
+    "otherNightReminder": "Он показывает на игрока. Кивните, если тот пьян или отравлен, покачайте головой, если нет.",
+    "reminders": [],
+    "setup": false
+  },
+  {
+    "id": "taksist",
+    "name": "Таксист",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/taksist.png",
+    "ability": "Каждую ночь* узнаёшь одного игрока, который этой ночью не просыпался.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 80,
+    "otherNightReminder": "Покажите одного игрока, который этой ночью не просыпался (не самого Таксиста).",
+    "reminders": [],
+    "setup": false
+  },
+  {
+    "id": "nablyudatel",
+    "name": "Наблюдатель",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/nablyudatel.png",
+    "ability": "Каждую ночь* узнаёшь, сколько злых сегодня голосовали хотя бы раз.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 54,
+    "otherNightReminder": "Покажите на пальцах, сколько злых сегодня голосовали хотя бы раз.",
+    "reminders": [],
+    "setup": false
+  },
+  {
+    "id": "voenkor",
+    "name": "Военкор",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/voenkor.png",
+    "ability": "Каждую ночь* узнаёшь, сколько злых сейчас в живых («сводка с фронта»).",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 56,
+    "otherNightReminder": "Покажите на пальцах, сколько злых сейчас в живых.",
+    "reminders": [],
+    "setup": false
+  },
+  {
+    "id": "fbk",
+    "name": "ФБК",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/fbk.png",
+    "ability": "Днём мёртвый игрок с непотраченным призрачным голосом может вслух пожертвовать его «в ФБК». Если ты ФБК, этой ночью узнаёшь двух игроков, ровно один из которых злой. Не больше одного пожертвования в день.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 52,
+    "otherNightReminder": "Только если сегодня было пожертвование. Покажите двух игроков, ровно один из которых злой.",
+    "reminders": [],
+    "setup": false,
+    "remindersGlobal": [
+      "Пожертвование сегодня"
+    ]
+  },
+  {
+    "id": "haker",
+    "name": "Хакер",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/haker.png",
+    "ability": "Раз за игру ночью выбери игрока: узнаёшь, кого он выбирал этой ночью.",
+    "firstNight": 60,
+    "firstNightReminder": "(Если ещё не использовал способность.) Он может показать на игрока. Покажите, кого этот игрок выбирал этой ночью своей способностью, или покачайте головой, если никого.",
+    "otherNight": 60,
+    "otherNightReminder": "(Если ещё не использовал способность.) Он может показать на игрока. Покажите, кого этот игрок выбирал этой ночью своей способностью, или покачайте головой, если никого.",
+    "reminders": [
+      "Способность использована"
+    ],
+    "setup": false
+  },
+  {
+    "id": "ludik",
+    "name": "Лудик",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/ludik.png",
+    "ability": "Каждую ночь* можешь поставить на игрока: если он злой, узнаёшь его персонажа. Если добрый — ты умираешь.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 40,
+    "otherNightReminder": "Он может показать на игрока. Если тот злой, покажите его персонажа. Если добрый, Лудик умирает.",
+    "reminders": [
+      "Ставка"
+    ],
+    "setup": false
+  },
+  {
+    "id": "temshik",
+    "name": "Темщик",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/temshik.png",
+    "ability": "Каждую ночь выбери игрока. Если он горожанин, этой ночью ты вслепую используешь его способность, а он пьян. Иначе ты пьян.",
+    "firstNight": 16,
+    "firstNightReminder": "Он показывает на игрока. Если это горожанин, положите цели жетон «Пьян (Темщик)» и разбудите Темщика вместо цели в её месте порядка: он действует вслепую. Если не горожанин, положите Темщику жетон «Пьян»: будите его в любой момент ночи и покажите что-нибудь ложное.",
+    "otherNight": 16,
+    "otherNightReminder": "Он показывает на игрока. Если это горожанин, положите цели жетон «Пьян (Темщик)» и разбудите Темщика вместо цели в её месте порядка: он действует вслепую. Если не горожанин, положите Темщику жетон «Пьян»: будите его в любой момент ночи и покажите что-нибудь ложное.",
+    "reminders": [
+      "Пьян (Темщик)",
+      "Пьян"
+    ],
+    "setup": false
+  },
+  {
+    "id": "bloger",
+    "name": "Блогер",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/bloger.png",
+    "ability": "Раз за игру днём публично назови игрока и персонажа: если угадал, Рассказчик публично это подтверждает.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 0,
+    "otherNightReminder": "",
+    "reminders": [
+      "Способность использована"
+    ],
+    "setup": false
+  },
+  {
+    "id": "ovalnyy",
+    "name": "Овальный",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/ovalnyy.png",
+    "ability": "Если Демон убивает тебя, утром Рассказчик публично называет трёх игроков, один из которых Демон.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 90,
+    "otherNightReminder": "На рассвете: если этой ночью Демон убил Овального, публично назовите трёх игроков, один из которых Демон.",
+    "reminders": [],
+    "setup": false
+  },
+  {
+    "id": "pravozashitnik",
+    "name": "Правозащитник",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/pravozashitnik.png",
+    "ability": "Каждую ночь* выбери игрока (не себя): если Демон выберет его, вместо него умираешь ты.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 20,
+    "otherNightReminder": "Он показывает на игрока (не на себя). Положите тому жетон «Под защитой».",
+    "reminders": [
+      "Под защитой"
+    ],
+    "setup": false
+  },
+  {
+    "id": "advokat",
+    "name": "Адвокат",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/advokat.png",
+    "ability": "Раз за игру днём публично выбери подзащитного: если сегодня его казнят и он добрый, он не умирает.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 0,
+    "otherNightReminder": "",
+    "reminders": [
+      "Подзащитный",
+      "Способность использована"
+    ],
+    "setup": false
+  },
+  {
+    "id": "liberaha",
+    "name": "Либераха",
+    "team": "townsfolk",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/liberaha.png",
+    "ability": "Первый раз, когда тебя должен убить Демон, ты не умираешь, а уезжаешь: становишься Релокантом («успел уехать»).",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 35,
+    "otherNightReminder": "Только если этой ночью его выбрал Демон в первый раз. Разбудите, покажите жетон Релоканта. Теперь он Релокант.",
+    "reminders": [
+      "Уехал"
+    ],
+    "setup": false
+  },
+  {
+    "id": "inoagent",
+    "name": "Иноагент",
+    "team": "outsider",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/inoagent.png",
+    "ability": "Перед каждой публичной речью ты обязан сказать «Следующее сообщение произнесено иностранным агентом», иначе можешь быть казнён. Ты можешь регистрироваться злым, миньоном или Демоном.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 0,
+    "otherNightReminder": "",
+    "reminders": [],
+    "setup": false
+  },
+  {
+    "id": "relokant",
+    "name": "Релокант",
+    "team": "outsider",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/relokant.png",
+    "ability": "Ты не можешь голосовать, даже после смерти.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 0,
+    "otherNightReminder": "",
+    "reminders": [
+      "Не голосует"
+    ],
+    "setup": false
+  },
+  {
+    "id": "povestka",
+    "name": "Повестка",
+    "team": "outsider",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/povestka.png",
+    "ability": "Если тебя казнят, Демон выбирает доброго игрока: тот становится злым до конца игры. Он знает, что перекрашен, но не знает, кто Демон.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 22,
+    "otherNightReminder": "Только если сегодня казнили Повестку. Разбудите Демона: он показывает на доброго игрока. Разбудите этого игрока, покажите жетон «Ты злой» и большой палец вниз. Кто Демон, ему не показывайте.",
+    "reminders": [
+      "Перекрашен"
+    ],
+    "setup": false
+  },
+  {
+    "id": "vata",
+    "name": "Вата",
+    "team": "outsider",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/vata.png",
+    "ability": "Каждую ночь Рассказчик называет тебе игрока. Завтра ты обязан убеждать всех, что он злой, иначе можешь быть казнён.",
+    "firstNight": 70,
+    "firstNightReminder": "Покажите игрока, которого он завтра обязан выставлять злым. Положите тому жетон «Обвиняемый».",
+    "otherNight": 70,
+    "otherNightReminder": "Покажите игрока, которого он завтра обязан выставлять злым. Положите тому жетон «Обвиняемый».",
+    "reminders": [
+      "Обвиняемый"
+    ],
+    "setup": false
+  },
+  {
+    "id": "eshnik",
+    "name": "Эшник",
+    "team": "minion",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/eshnik.png",
+    "ability": "Раз за игру ночью выбери игрока: узнаёшь его персонажа. Если это горожанин, ты получаешь его способность, а он пьян до конца игры.",
+    "firstNight": 14,
+    "firstNightReminder": "(Если ещё не использовал способность.) Он может показать на игрока. Покажите персонажа цели. Если это горожанин, положите цели жетон «Пьян (Эшник)». Дальше Эшник просыпается вместо цели в её месте порядка.",
+    "otherNight": 14,
+    "otherNightReminder": "(Если ещё не использовал способность.) Он может показать на игрока. Покажите персонажа цели. Если это горожанин, положите цели жетон «Пьян (Эшник)». Дальше Эшник просыпается вместо цели в её месте порядка.",
+    "reminders": [
+      "Пьян (Эшник)",
+      "Способность использована"
+    ],
+    "setup": false
+  },
+  {
+    "id": "dimon",
+    "name": "Димон",
+    "team": "minion",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/dimon.png",
+    "ability": "Раз за игру ночью вы с Демоном можете поменяться персонажами («рокировка»).",
+    "firstNight": 10,
+    "firstNightReminder": "Спросите, хочет ли он рокировку. Если да, поменяйте жетоны персонажей Димона и Демона, разбудите обоих и покажите каждому его нового персонажа.",
+    "otherNight": 10,
+    "otherNightReminder": "(Если ещё не использовал способность.) Спросите, хочет ли он рокировку. Если да, поменяйте жетоны персонажей Димона и Демона, разбудите обоих и покажите каждому его нового персонажа.",
+    "reminders": [
+      "Рокировка использована"
+    ],
+    "setup": false
+  },
+  {
+    "id": "voenkomat",
+    "name": "Военкомат",
+    "team": "minion",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/voenkomat.png",
+    "ability": "Каждую ночь выбери игрока и изгоя: до следующей ночи он этот изгой (и знает об этом), а его способность не работает.",
+    "firstNight": 12,
+    "firstNightReminder": "Он показывает на игрока и на изгоя в листе сценария. Положите цели жетон «Призван» и жетон изгоя. Разбудите цель и покажите ей этого изгоя.",
+    "otherNight": 12,
+    "otherNightReminder": "Он показывает на игрока и на изгоя. Уберите старый жетон «Призван». Положите цели «Призван» и жетон изгоя, разбудите её и покажите этого изгоя.",
+    "reminders": [
+      "Призван"
+    ],
+    "setup": false
+  },
+  {
+    "id": "izbirkom",
+    "name": "Избирком",
+    "team": "minion",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/izbirkom.png",
+    "ability": "Пока ты жив, голосование тайное: все голосуют с закрытыми глазами, Рассказчик объявляет только итог.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 0,
+    "otherNightReminder": "",
+    "reminders": [
+      "Тайное голосование"
+    ],
+    "setup": false
+  },
+  {
+    "id": "partiyavlasti",
+    "name": "Партия власти",
+    "team": "demon",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/partiyavlasti.png",
+    "ability": "Каждую ночь* выбери игрока: он умирает. Раз за игру вместо этого можешь сделать его злым: он не знает об этом и пьян до конца игры.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 30,
+    "otherNightReminder": "Демон показывает на игрока. Если у цели жетон «Под защитой», умирает Правозащитник. Если цель — Либераха и он ещё не уезжал, никто не умирает. Раз за игру Партия власти может вместо убийства завербовать: положите цели жетоны «Завербован» и «Пьян», её не будите.",
+    "reminders": [
+      "Мёртв",
+      "Завербован",
+      "Пьян"
+    ],
+    "setup": false
+  },
+  {
+    "id": "rkn",
+    "name": "РКН",
+    "team": "demon",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/rkn.png",
+    "ability": "Каждую ночь* выбери игрока: он умирает. Его живые соседи отравлены до заката, независимо от команды.",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 31,
+    "otherNightReminder": "Демон показывает на игрока. Если у цели жетон «Под защитой», умирает Правозащитник. Если цель — Либераха и он ещё не уезжал, никто не умирает. Положите жетон «Отравлен» живым соседям того, кто реально умер. Если никто не умер, никого не травите.",
+    "reminders": [
+      "Мёртв",
+      "Отравлен",
+      "Отравлен"
+    ],
+    "setup": false
+  },
+  {
+    "id": "vechnyypravitel",
+    "name": "Вечный правитель",
+    "team": "demon",
+    "image": "https://raw.githubusercontent.com/MaskSharp/Blood-on-the-Clocktower/main/vechnyypravitel.png",
+    "ability": "Каждую ночь* выбери игрока: он умирает. Первый раз, когда ты должен умереть, ты не умираешь («обнуление»).",
+    "firstNight": 0,
+    "firstNightReminder": "",
+    "otherNight": 32,
+    "otherNightReminder": "Демон показывает на игрока. Если у цели жетон «Под защитой», умирает Правозащитник. Если цель — Либераха и он ещё не уезжал, никто не умирает.",
+    "reminders": [
+      "Мёртв",
+      "Обнуление использовано"
+    ],
+    "setup": false
+  }
+]
